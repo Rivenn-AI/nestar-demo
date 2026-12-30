@@ -11,7 +11,7 @@ export default function Document() {
 
         {/* SEO */}
         <meta
-          name="keyword"
+          name="keywords"
           content={"nestar, nestar.uz, devex mern, mern nestjs fullstack"}
         />
         <meta
