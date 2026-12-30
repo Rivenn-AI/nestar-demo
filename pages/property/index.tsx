@@ -1,11 +1,47 @@
-import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
-import { Container, Stack } from "@mui/material";
+import React, { useState } from "react";
 import { NextPage } from "next";
+import { Box, Button, Pagination, Stack, Typography } from "@mui/material";
+import PropertyCard from "../../libs/components/property/PropertyCard";
+import withLayoutBasic from "../../libs/components/layout/LayoutBasic";
+import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
+import Filter from "@/libs/components/property/Filter";
 
 const PropertyList: NextPage = () => {
+  const [properties, setProperties] = useState<number[]>([1, 2, 3, 4, 5, 6]);
+
   return (
-    <div style={{ margin: "28px 8" }}>
-      <Stack className="container"></Stack>PROPERTY LIST
+    <div id={"property-list-page"} style={{ position: "relative" }}>
+      <Stack className={"container"}>
+        <Box className={"right"}>
+          <span>Sort by</span>
+          <div>
+            <Button endIcon={<KeyboardArrowDownRoundedIcon />}>New</Button>
+          </div>
+        </Box>
+        <Stack className={"property-page"}>
+          <Stack className={"filter-config"}>
+            <Filter />
+          </Stack>
+          <Stack className={"main-config"}>
+            <Stack className={"list-config"}>
+              {properties.map((property, index) => {
+                return <PropertyCard key={index} />;
+              })}
+            </Stack>
+            <Stack className={"pagination-config"}>
+              <Pagination
+                page={1}
+                count={3}
+                shape={"circular"}
+                color={"primary"}
+              />
+              <Typography className={"total-result"}>
+                Total {properties.length} properties available
+              </Typography>
+            </Stack>
+          </Stack>
+        </Stack>
+      </Stack>
     </div>
   );
 };
