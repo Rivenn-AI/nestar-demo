@@ -4,9 +4,9 @@ import { NextPage } from "next";
 
 const PropertyList: NextPage = () => {
   return (
-    <>
-      <Container>PROPERTY LIST</Container>
-    </>
+    <div style={{ margin: "28px 8" }}>
+      <Stack className="container"></Stack>PROPERTY LIST
+    </div>
   );
 };
 

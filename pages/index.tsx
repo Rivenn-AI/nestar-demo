@@ -9,10 +9,20 @@ const Home: NextPage = () => {
         <Stack className="container">Popular Properties</Stack>
       </Stack>
       <Stack>
+        <Stack className="container">Trent Properties</Stack>
+      </Stack>
+      <Stack>
+        <Stack className="container">Advirtizement</Stack>
+      </Stack>
+
+      <Stack>
+        <Stack className="container">Top Properties</Stack>
+      </Stack>
+      <Stack>
         <Stack className="container">Top Agents</Stack>
       </Stack>
       <Stack>
-        <Stack className="container">Top Properties</Stack>
+        <Stack className="container">Events</Stack>
       </Stack>
     </Stack>
   );
